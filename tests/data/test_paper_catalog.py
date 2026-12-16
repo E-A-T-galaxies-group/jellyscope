@@ -31,8 +31,6 @@ def test_final_sample_and_catalog_values(store):
                 else:
                     assert value == pytest.approx(float(row[column]))
             assert clump.component == row["Component"]
-            assert clump.sfr_upper_limit == (row["l_logSFR"] == "<")
-            assert clump.ssfr_upper_limit == (row["l_logsSFR"] == "<")
             assert int(ds.clumps.get_pixel_mask(clump.clump_id).sum()) == clump.area_pix
     assert set(imported) == set(catalog.index)
     assert len(imported) == len(catalog)
@@ -58,16 +56,6 @@ def test_original_boundaries_and_sky_projection(store):
                 np.testing.assert_allclose(
                     np.column_stack([ra, dec]), expected, rtol=0, atol=1e-10
                 )
-
-
-def test_sfr_upper_limits_are_displayed(store):
-    clumps = [c for ds in store.datasets.values() for c in ds.clumps.list_clumps()]
-    limited = [c for c in clumps if c.sfr_upper_limit]
-    assert limited
-    for clump in limited:
-        values = {e.label: e.value for e in format_clump_properties(clump).entries}
-        assert values["log SFR (M☉/yr)"].startswith("< ")
-        assert values["log sSFR (yr⁻¹)"].startswith("< ")
 
 
 def _write_polygons(path, features):

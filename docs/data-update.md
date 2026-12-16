@@ -56,8 +56,8 @@ in J2. Overlapping pixels continue to report ambiguous selection.
 | logsSFR_50 | log sSFR | log10(yr⁻¹) |
 
 The column capitalization above follows the actual catalog. SFR and sSFR are
-averaged over the last 100 Myr. The limit flags `l_logSFR` and `l_logsSFR` are
-preserved and rendered with `<`. No conversion to the older SED schema is
+averaged over the last 100 Myr. The `l_logSFR` and `l_logsSFR` limit flags are
+not imported. No conversion to the older SED schema is
 applied. Legacy CSV datasets retain their previous display units.
 
 Catalog RA/Dec are displayed as supplied, with their original rounding.

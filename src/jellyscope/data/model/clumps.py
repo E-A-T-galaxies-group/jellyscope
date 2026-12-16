@@ -52,8 +52,6 @@ class ClumpProperties(BaseModel):
     av_mag: float | None = None
     log_sfr: float | None = None
     log_ssfr: float | None = None
-    sfr_upper_limit: bool | None = None
-    ssfr_upper_limit: bool | None = None
 
 
 class ClumpCatalog:
@@ -122,8 +120,6 @@ class ClumpCatalog:
                 av_mag=_opt_float(row, "av_mag"),
                 log_sfr=_opt_float(row, "log_sfr"),
                 log_ssfr=_opt_float(row, "log_ssfr"),
-                sfr_upper_limit=_opt_bool(row, "sfr_upper_limit"),
-                ssfr_upper_limit=_opt_bool(row, "ssfr_upper_limit"),
             )
 
         # 2. Load and map pixel-level data

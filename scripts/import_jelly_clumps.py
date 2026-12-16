@@ -89,8 +89,6 @@ def import_data(source: Path, out: Path, revision: str) -> dict:
             props = {key: metadata[key] for key in GEOMETRY}
             props.update({target: row[key] for key, target in PROPERTIES.items() if key != "ID"})
             props["id"] = metadata["ID"]
-            props["sfr_upper_limit"] = row["l_logSFR"] == "<"
-            props["ssfr_upper_limit"] = row["l_logsSFR"] == "<"
             properties.append(props)
         pd.DataFrame(properties).sort_values("clump_id").to_csv(
             root / "clumps_properties.csv", index=False

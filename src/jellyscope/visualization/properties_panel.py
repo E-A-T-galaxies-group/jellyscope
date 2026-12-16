@@ -46,10 +46,7 @@ def format_clump_properties(clump: ClumpProperties) -> ClumpDetailDisplay:
     ]
     for label, value in paper_rows:
         if value is not None:
-            limit = (label == "log SFR (M☉/yr)" and clump.sfr_upper_limit) or (
-                label == "log sSFR (yr⁻¹)" and clump.ssfr_upper_limit
-            )
-            rows.append((label, ("< " if limit else "") + f"{value:.3f}"))
+            rows.append((label, f"{value:.3f}"))
 
     if clump.mass is not None and clump.mass > 0:
         rows.append(("log M★ (M☉)", f"{math.log10(clump.mass):.3f}"))
