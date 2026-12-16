@@ -1,0 +1,163 @@
+{
+  "repository": "https://github.com/E-A-T-galaxies-group/jelly-clumps",
+  "revision": "9168f7e88c90ffb0158a0faf6037d3e01326e6bc",
+  "clumps": 867,
+  "datasets": {
+    "J1": 90,
+    "J2": 269,
+    "J3": 85,
+    "J4": 12,
+    "J5": 22,
+    "J6": 40,
+    "J7": 33,
+    "J8": 31,
+    "J9": 25,
+    "J10": 126,
+    "J11": 28,
+    "J12": 25,
+    "J13": 21,
+    "J14": 41,
+    "J15": 19
+  },
+  "galaxies": [
+    {
+      "Galaxy": "J1",
+      "Galaxy_internal": "A2744-J1",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J2",
+      "Galaxy_internal": "A2744-J2",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J3",
+      "Galaxy_internal": "A2744-J3",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J4",
+      "Galaxy_internal": "A2744-J5",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J5",
+      "Galaxy_internal": "A2744-J8",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J6",
+      "Galaxy_internal": "A2744-J9",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J7",
+      "Galaxy_internal": "A2744-J10",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J8",
+      "Galaxy_internal": "A2744-J11",
+      "Cluster": "A2744"
+    },
+    {
+      "Galaxy": "J9",
+      "Galaxy_internal": "A370-J1",
+      "Cluster": "A370"
+    },
+    {
+      "Galaxy": "J10",
+      "Galaxy_internal": "A370-J6",
+      "Cluster": "A370"
+    },
+    {
+      "Galaxy": "J11",
+      "Galaxy_internal": "A370-J7",
+      "Cluster": "A370"
+    },
+    {
+      "Galaxy": "J12",
+      "Galaxy_internal": "MACS0416-J1",
+      "Cluster": "MACS0416"
+    },
+    {
+      "Galaxy": "J13",
+      "Galaxy_internal": "MACS0416-J2",
+      "Cluster": "MACS0416"
+    },
+    {
+      "Galaxy": "J14",
+      "Galaxy_internal": "AS1063-J1",
+      "Cluster": "AS1063"
+    },
+    {
+      "Galaxy": "J15",
+      "Galaxy_internal": "AS1063-J2",
+      "Cluster": "AS1063"
+    }
+  ],
+  "sha256": {
+    "datacubes/J1/datacube_J1_jwst_nircam_sw.fits": "99080223cc0fc2fa4e9715ae53dc1ed6e4a7d0c8fc342406fef41958aac0b1aa",
+    "datacubes/J1/datacube_J1_jwst_nircam_sw_psfmatched.fits": "b22fce1f4435c096a13a10cc006b4ea575499479231974236b6a22780997a568",
+    "masks/clumps_J1_pixels.geojson": "57916c471bf12be32fd90cf273483a7fabbaf172393f17da18aeebd88a7f584f",
+    "masks/clumps_J1_sky.geojson": "d6779239f3c1963f6d8da542f6329c8b1cc969ada3605399a923428ab9cd95fc",
+    "datacubes/J2/datacube_J2_jwst_nircam_sw.fits": "f5cf1741d0b531e014de49b8451902d89c1d0d27b32e380f5eac40ef2ed36f47",
+    "datacubes/J2/datacube_J2_jwst_nircam_sw_psfmatched.fits": "ea1cbf7ff60618439c258087b806e51e5d9f1f220958fcf21f00afaada428bb3",
+    "masks/clumps_J2_pixels.geojson": "2f834969d0b16aab9f0769193e0c13f46157041e6d63659822339099c92a777e",
+    "masks/clumps_J2_sky.geojson": "816ecf31f7767f655d6c5d45b71365b3efe294c05fa6efbe3bf84c6455868970",
+    "datacubes/J3/datacube_J3_jwst_nircam_sw.fits": "291323d6742c04293ef6ba694922555b52a65d759130f2650c6a66fd278320dc",
+    "datacubes/J3/datacube_J3_jwst_nircam_sw_psfmatched.fits": "f39aa1642ac80acbf60d5519986f59c53fe2e493dd0f4c0fd5b78ef2fe92c916",
+    "masks/clumps_J3_pixels.geojson": "aa45437375c7486f46d76e1fa5ea7d5de25741409dd633f8b0594f62bec863e7",
+    "masks/clumps_J3_sky.geojson": "4e5b8a24c3884753c25492669150ef5d3dbd610276def60586c62126875065fa",
+    "datacubes/J4/datacube_J4_jwst_nircam_sw.fits": "9986bbd9ce838abe249b17bd9931ef24e68938a736f4d2deb37c5cdda5601188",
+    "datacubes/J4/datacube_J4_jwst_nircam_sw_psfmatched.fits": "9895a6280c56237eb1c2043479f1981ca34f2a2784f8d012efd070034a6894eb",
+    "masks/clumps_J4_pixels.geojson": "5d97fb35fc6ca2f5a6faccb701dbe3c12848e00af555491ddc091d63a15bda08",
+    "masks/clumps_J4_sky.geojson": "b060bf8db3f9e8225d9e291457eb7b89446b102714714b41c61b30c36b00d166",
+    "datacubes/J5/datacube_J5_jwst_nircam_sw.fits": "6b26c9e66de0d08010707fd479211de0d222a1844ec2f1beba3a9b64822909f5",
+    "datacubes/J5/datacube_J5_jwst_nircam_sw_psfmatched.fits": "87d8cf0a1e47c4d113c9708545edcbdf3d8b7cb79d491fe069809dbd84d2af3f",
+    "masks/clumps_J5_pixels.geojson": "91af2e73beb5e0f678351d203460392dd0c816c4e2e66033bf0da92d2b6946ca",
+    "masks/clumps_J5_sky.geojson": "71cd83736d1e3bd7ed97a7f637e9d72bb312472fa6bc349efc3f5261243c00b6",
+    "datacubes/J6/datacube_J6_jwst_nircam_sw.fits": "371705703a0c4504b0f5d63ac090ef0fa9490337c85a8279ce30f8d58cfb05dc",
+    "datacubes/J6/datacube_J6_jwst_nircam_sw_psfmatched.fits": "ba3d2e38f0f6c6954aabb4b26e480457a78cdbc37a275ee287fcc40490b17ec8",
+    "masks/clumps_J6_pixels.geojson": "d806624538a03d3e2e4f9342afde8987d8c4d787623088ea64c3f52654b4750c",
+    "masks/clumps_J6_sky.geojson": "a7df8fffc02e235efba45e552bfffa6dd1e8b5e20f5a5bba43a3bcc04c8e43b1",
+    "datacubes/J7/datacube_J7_jwst_nircam_sw.fits": "ec91024499e422ef684f2495be5ecb8e0c5e359b019f28bf44a2fec988676913",
+    "datacubes/J7/datacube_J7_jwst_nircam_sw_psfmatched.fits": "4a53d5d3ce020420098bac0b2e7f6e93576231d31d5cfcf36a13ff990b07b1cc",
+    "masks/clumps_J7_pixels.geojson": "de2454972a8c200dc85da307b4a9f30282d436898ac1dc8e939384b9af96c628",
+    "masks/clumps_J7_sky.geojson": "9975a112b542a6d60fff946d06435943be6dbaf056056cc2222eba4a1a4a1a89",
+    "datacubes/J8/datacube_J8_jwst_nircam_sw.fits": "f5aa0233d058d71e7a8b401a770c81c522646b64156a9cb28da06a8be77f84a6",
+    "datacubes/J8/datacube_J8_jwst_nircam_sw_psfmatched.fits": "b9d33d2171141d226995972846d7b831b3d13bb0baad0fe1e7b06448c4a64a44",
+    "masks/clumps_J8_pixels.geojson": "f2de8c38c2174c50bffb31f0e8cbe1c29a9e5897759720181d6c4c51ec55cf2a",
+    "masks/clumps_J8_sky.geojson": "942a96bd42687cfdd258f4ec6e7e2d565958d63174259fee07864af39e20b76e",
+    "datacubes/J9/datacube_J9_jwst_nircam_sw.fits": "89858f06d3c31a47b04963ee369134a469745a616231e71e7d571c77f0cee476",
+    "datacubes/J9/datacube_J9_jwst_nircam_sw_psfmatched.fits": "4aacaeade2c405c63b004dd3738ceba65a9f0af0a38dbfef274266ceb47620f3",
+    "masks/clumps_J9_pixels.geojson": "71d65e87d689040336c77d3ab98b8f30ab03b42155215e561b92f17bf4cb0f7d",
+    "masks/clumps_J9_sky.geojson": "ea4bd2b5289437c68dad6249d4a8919307b4308567a42e0f8a9281319858abbd",
+    "datacubes/J10/datacube_J10_jwst_nircam_sw.fits": "2d6eb851e0d97ebca2ba2daf74070266cdcc2aaa78475f52585ca11413ff164d",
+    "datacubes/J10/datacube_J10_jwst_nircam_sw_psfmatched.fits": "1667a5a29c7ad093c00c039055ba9fdb46c636d463c4a0d48f02b931bb7554d8",
+    "masks/clumps_J10_pixels.geojson": "74293edf14910715541caf99ba04639fc3434e0c97f113785c7d977758ee476d",
+    "masks/clumps_J10_sky.geojson": "2f33db091db9ffbf8ef01edcefa4f210ba17ced7d9b0876bb10e4fb65371dadd",
+    "datacubes/J11/datacube_J11_jwst_nircam_sw.fits": "65950cc74379ba8aaaae49e39fe8a882b6c3040191f66f0675e383a0e678c720",
+    "datacubes/J11/datacube_J11_jwst_nircam_sw_psfmatched.fits": "4de2c0a718a2f0a5b07e374c34372ce75bae0010de7e93019ba671d92bd55224",
+    "masks/clumps_J11_pixels.geojson": "01c15f485dc69ebfc100c05caab2e1304440514b59d9f716147d316c7a275b61",
+    "masks/clumps_J11_sky.geojson": "dd4282d074b634abfeb5fcea6191aa2cc6593adb3081a8b2707ab17891ce4d63",
+    "datacubes/J12/datacube_J12_jwst_nircam_sw.fits": "df1407fd3592f225ecd59a3ada82b4969f166881af8370fee7746bd1ef4d2f37",
+    "datacubes/J12/datacube_J12_jwst_nircam_sw_psfmatched.fits": "1e66de14d4abc7fccf876268ad6b426235667a6a48a7917a723ea24ee9409f5d",
+    "masks/clumps_J12_pixels.geojson": "c17a1981119ecc7f54543a20e933991cd644a4b577c5d0cad79548b3624530e6",
+    "masks/clumps_J12_sky.geojson": "dab339501cd2e7e5be39b9e2a6d8fb01ca010407cd15cd854b231e75ee5aa95c",
+    "datacubes/J13/datacube_J13_jwst_nircam_sw.fits": "efc0e79371d39e7065bf3baa1abade44810287cc294b16ecb686729de420c6ff",
+    "datacubes/J13/datacube_J13_jwst_nircam_sw_psfmatched.fits": "b503aeaf667de0ce8f22af651cb0a0aea3fa49aa3a2e2894013bf005f3df62f5",
+    "masks/clumps_J13_pixels.geojson": "61030b9f5fea352677f52167b90cc6cbe5006d4290439c87b0336ec2c4cb7b1c",
+    "masks/clumps_J13_sky.geojson": "3df47621d00438087c8a52174f866d729902b33aef98c298b3deab11a6b3b94c",
+    "datacubes/J14/datacube_J14_jwst_nircam_sw.fits": "c20a8796fea58f170b33a1390d63f41663be3ff4cb948a154024bf3e3e234f8f",
+    "datacubes/J14/datacube_J14_jwst_nircam_sw_psfmatched.fits": "71a8dc27a88254ced79f0eae6b1e0797df2a1e9588ba3838dbaf39329527023a",
+    "masks/clumps_J14_pixels.geojson": "3e8670521ca59ec032fb3e907de718cdf625837d2c9b0c4d921602c47ea603ed",
+    "masks/clumps_J14_sky.geojson": "0374b14abfcfbcb56c6d9ecffd7daccb969011efa58319423820157fdae412fe",
+    "datacubes/J15/datacube_J15_jwst_nircam_sw.fits": "efb22833c5006bfb036cb1a9fba3714a9f592fd9280b2fb619b6c70df02502fb",
+    "datacubes/J15/datacube_J15_jwst_nircam_sw_psfmatched.fits": "c481d2b57ff57d799c17c2724ed17d60d624d2e55feb0fc911fb59600b8ab437",
+    "masks/clumps_J15_pixels.geojson": "7247e919043e6b29b0653c108e0de5ae8a4bfdb8432143e59579f6410e248404",
+    "masks/clumps_J15_sky.geojson": "09bdf1a348736e7ac983bb7ff7338050d1056a24a796888b1c740712b4f486f1",
+    "catalog/clumps.csv": "712561399fa5de92ccb62174f10e3d34a06ab95e91983c9d0c74c4d37729c964",
+    "catalog/galaxies.csv": "e745ac2189e6025fc3249aff3f941090c02e24269a4865004bdf14845244d489"
+  }
+}

@@ -162,7 +162,7 @@ function ClumpList(): JSX.Element {
     >
       <option value="">All</option>
       <option value="disk">Disk</option>
-      <option value="outside">Outside</option>
+      <option value="tail">Tail</option>
     </select>
   );
   return (

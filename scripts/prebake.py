@@ -50,6 +50,7 @@ logger = logging.getLogger("prebake")
 # available, so every dataset ships at least one RGB even with reduced filter
 # sets.
 RGB_PRESETS: list[tuple[str, str, str]] = [
+    ("F200W", "F150W", "F090W"),
     ("F444W", "F200W", "F070W"),
     ("F444W", "F150W", "F090W"),
     ("F410M", "F200W", "F115W"),

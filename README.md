@@ -67,8 +67,16 @@ Tear down with `just docker down`.
 Place your data in the `data/` directory:
 
 - **FITS datacubes** — 3D arrays with shape `(n_filters, ny, nx)` and `FILTER1..FILTERn` header keys
-- **clumps_properties.csv** — Columns: `clump_id, area_pix, area_arcsec2, r_eff_arcsec, x0, y0, area_kpc2, r_eff_kpc, inside, component`
-- **clumps_pixels.csv** — Columns: `clump_id, x, y`
+- **clumps_properties.csv** — Per-galaxy geometry, identifiers and physical properties
+- **clumps_pixels.geojson** — Original clump polygons on the cube's pixel grid; legacy `clumps_pixels.csv` (`clump_id, x, y`) is also supported
+
+The bundled final paper sample contains 867 clumps in galaxies J1–J15, with native
+and PSF-matched NIRCam SW cubes. The panel includes galaxy and cluster names,
+catalog RA/Dec, log stellar mass, age (Myr), metallicity (Z☉), attenuation (mag),
+log SFR and log sSFR. Upper limits retain their `<` flag.
+
+See [the data update notes](docs/data-update.md) for the source revision, name
+mapping, units and reproducible import command.
 
 ## Development
 

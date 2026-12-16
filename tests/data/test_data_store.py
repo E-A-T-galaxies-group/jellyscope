@@ -18,16 +18,16 @@ def _reset_store():
 def test_discovers_subdirectory_datasets(config):
     store = DataStore.get(config)
     names = store.list_datasets()
-    assert "abell2744_J1" in names
-    assert "abell370_J1" in names
-    assert "macs0416_J1" in names
+    assert "J1" in names
+    assert "J9" in names
+    assert "J12" in names
     assert store.default_dataset in names
 
 
 def test_dataset_with_only_matched_cube_loads(config, tmp_path: Path):
     """Datasets that ship only the matched cube must still load."""
     # Build a tmp copy that only carries the matched cube + CSVs.
-    src = Path("data/abell2744_J1")
+    src = Path("data/J1")
     if not src.exists():
         pytest.skip("real dataset not available")
     only_matched = tmp_path / "only_matched"
@@ -35,7 +35,7 @@ def test_dataset_with_only_matched_cube_loads(config, tmp_path: Path):
     for fname in [
         "cut_datacube_nircam_matched.fits",
         "clumps_properties.csv",
-        "clumps_pixels.csv",
+        "clumps_pixels.geojson",
     ]:
         (only_matched / fname).symlink_to((src / fname).resolve())
 
@@ -49,7 +49,7 @@ def test_dataset_with_only_matched_cube_loads(config, tmp_path: Path):
 
 def test_dataset_with_both_cubes_loads(config):
     store = DataStore.get(config)
-    ds = store.get_dataset("abell2744_J1")
+    ds = store.get_dataset("J1")
     assert NIRCAM in ds.datacubes
     assert NIRCAM_MATCHED in ds.datacubes
 
@@ -86,14 +86,14 @@ def test_subdir_missing_csvs_skipped(tmp_path: Path):
 def test_flat_layout_fallback_uses_default_name(tmp_path: Path, monkeypatch):
     # Build a tmp dir mirroring the project's flat data dir by symlinking
     # the necessary files from a real dataset subdir.
-    src = Path("data/abell2744_J1")
+    src = Path("data/J1")
     if not src.exists():
         pytest.skip("real dataset not available")
     for fname in [
         "cut_datacube_nircam.fits",
         "cut_datacube_nircam_matched.fits",
         "clumps_properties.csv",
-        "clumps_pixels.csv",
+        "clumps_pixels.geojson",
     ]:
         (tmp_path / fname).symlink_to((src / fname).resolve())
 

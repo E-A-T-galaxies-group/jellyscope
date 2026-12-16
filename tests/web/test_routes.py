@@ -4,7 +4,7 @@ from http import HTTPStatus
 
 import pytest
 
-DS = "abell2744_J1"
+DS = "J1"
 BASE = f"/api/datasets/{DS}"
 
 
@@ -38,7 +38,7 @@ def test_list_filters(client):
     resp = client.get(f"{BASE}/filters/nircam")
     assert resp.status_code == HTTPStatus.OK
     data = resp.json()
-    assert len(data["filters"]) == 20
+    assert len(data["filters"]) == 9
 
 
 def test_viewer_figure(client):
@@ -58,7 +58,7 @@ def test_single_viewer_accepts_requested_colorscale(client):
 def test_list_clumps(client):
     resp = client.get(f"{BASE}/clumps")
     data = resp.json()
-    assert len(data["clumps"]) == 53
+    assert len(data["clumps"]) == 90
 
     resp = client.get(f"{BASE}/clumps?component=disk")
     data = resp.json()
@@ -66,7 +66,7 @@ def test_list_clumps(client):
 
 
 def test_get_clump_detail(client):
-    resp = client.get(f"{BASE}/clumps/0")
+    resp = client.get(f"{BASE}/clumps/5")
     data = resp.json()
     assert "properties" in data
     assert "boundary" in data
@@ -75,15 +75,15 @@ def test_get_clump_detail(client):
 
 
 def test_pixel_clump_lookup(client):
-    # Clump 0 in abell2744_J1 covers pixel (85, 25).
-    resp = client.get(f"{BASE}/pixel/85/25/clump")
+    # Clump 5 in J1 covers pixel (329, 151).
+    resp = client.get(f"{BASE}/pixel/329/151/clump")
     data = resp.json()
-    assert data["clump_id"] == 0
+    assert data["clump_id"] == 5
     assert data["ambiguous"] is False
 
 
 def test_ambiguous_pixel_lookup(client):
-    resp = client.get(f"{BASE}/pixel/167/74/clump")
+    resp = client.get(f"{BASE}/pixel/82/267/clump")
     assert resp.status_code == HTTPStatus.OK
     assert resp.json() == {"clump_id": None, "ambiguous": True}
 
@@ -126,19 +126,19 @@ def test_viewer_stretch_default_is_log(client):
 
 
 def test_rgb_viewer_figure(client):
-    resp = client.get(f"{BASE}/viewer/nircam/rgb?r=17&g=7&b=0")
+    resp = client.get(f"{BASE}/viewer/nircam/rgb?r=7&g=4&b=1")
     assert resp.status_code == HTTPStatus.OK
     data = resp.json()
     assert "figure" in data
-    assert data["r_filter"] == "F444W"
-    assert data["g_filter"] == "F200W"
-    assert data["b_filter"] == "F070W"
+    assert data["r_filter"] == "F200W"
+    assert data["g_filter"] == "F150W"
+    assert data["b_filter"] == "F090W"
     assert data["figure"]["data"][0]["type"] == "heatmap"
     assert "images" in data["figure"]["layout"]
 
 
 def test_rgb_viewer_with_softening(client):
-    resp = client.get(f"{BASE}/viewer/nircam/rgb?r=17&g=7&b=0&softening=12.0")
+    resp = client.get(f"{BASE}/viewer/nircam/rgb?r=7&g=4&b=1&softening=12.0")
     assert resp.status_code == HTTPStatus.OK
 
 
@@ -161,7 +161,7 @@ def test_clump_separations(client):
     resp = client.get(f"{BASE}/clumps/separations")
     assert resp.status_code == HTTPStatus.OK
     data = resp.json()
-    n = 53
+    n = 90
     assert len(data["pairs"]) == n * (n - 1) // 2
     assert data["distance_mpc"] is None
     for pair in data["pairs"]:
@@ -171,33 +171,19 @@ def test_clump_separations(client):
 
 
 def test_clump_separations_matches_skycoord(client):
-    from astropy import units as u
-    from astropy.coordinates import SkyCoord
+    from jellyscope.data.data_store import DataStore
 
-    def _lookup(entries: list[dict], label: str) -> str:
-        return next(e["value"] for e in entries if e["label"] == label)
-
-    detail_a = client.get(f"{BASE}/clumps/0").json()["properties"]["entries"]
-    detail_b = client.get(f"{BASE}/clumps/1").json()["properties"]["entries"]
-    ra_a = float(_lookup(detail_a, "RA (deg)"))
-    dec_a = float(_lookup(detail_a, "Dec (deg)"))
-    ra_b = float(_lookup(detail_b, "RA (deg)"))
-    dec_b = float(_lookup(detail_b, "Dec (deg)"))
-    expected = (
-        SkyCoord(ra=ra_a * u.deg, dec=dec_a * u.deg)
-        .separation(SkyCoord(ra=ra_b * u.deg, dec=dec_b * u.deg))
-        .arcsec
-    )
-
+    clumps = DataStore.get().get_dataset(DS).clumps
+    coords = clumps.centroid_skycoords()
+    ids = [c.clump_id for c in clumps.list_clumps()]
+    expected = coords[ids.index(5)].separation(coords[ids.index(6)]).arcsec
     resp = client.get(f"{BASE}/clumps/separations")
-    pair = next(p for p in resp.json()["pairs"] if p["clump_a"] == 0 and p["clump_b"] == 1)
-    # Properties panel formats RA/Dec to 6 decimal places; that drops ~1e-6 deg
-    # of precision (~3.6 mas), so allow ~10 mas tolerance on a ~1.5" baseline.
-    assert pair["sep_arcsec"] == pytest.approx(expected, abs=0.01)
+    pair = next(p for p in resp.json()["pairs"] if p["clump_a"] == 5 and p["clump_b"] == 6)
+    assert pair["sep_arcsec"] == pytest.approx(expected, abs=1e-10)
 
 
 def test_clump_detail_has_radec(client):
-    resp = client.get(f"{BASE}/clumps/0")
+    resp = client.get(f"{BASE}/clumps/5")
     entries = resp.json()["properties"]["entries"]
     by_label = {e["label"]: e["value"] for e in entries}
     assert "RA (deg)" in by_label
@@ -207,8 +193,8 @@ def test_clump_detail_has_radec(client):
 
 
 def test_new_schema_dataset_returns_null_inside(client):
-    """abell2744_J1 uses the new IC schema (no ``inside`` column)."""
-    resp = client.get("/api/datasets/abell2744_J1/clumps")
+    """J1 uses the new IC schema (no ``inside`` column)."""
+    resp = client.get("/api/datasets/J1/clumps")
     assert resp.status_code == HTTPStatus.OK
     clumps = resp.json()["clumps"]
     assert clumps  # sanity
@@ -216,18 +202,23 @@ def test_new_schema_dataset_returns_null_inside(client):
 
 
 def test_new_schema_dataset_detail_has_sed_rows(client):
-    """New-schema clump detail includes SED-fit rows (log M★, SFR, ...) and dashed R_eff."""
-    resp = client.get("/api/datasets/abell2744_J1/clumps")
+    """Final-paper clump detail preserves physical values and geometric radii."""
+    resp = client.get("/api/datasets/J1/clumps")
     first_id = resp.json()["clumps"][0]["clump_id"]
 
-    detail = client.get(f"/api/datasets/abell2744_J1/clumps/{first_id}")
+    detail = client.get(f"/api/datasets/J1/clumps/{first_id}")
     assert detail.status_code == HTTPStatus.OK
     by_label = {e["label"]: e["value"] for e in detail.json()["properties"]["entries"]}
     assert by_label["Inside disk"] == "—"
-    assert by_label["R_eff (arcsec)"] == "—"
-    assert by_label["R_eff (kpc)"] == "—"
+    assert by_label["R_eff (arcsec)"] == "0.0586"
+    assert by_label["R_eff (kpc)"] == "0.2624"
     assert "log M★ (M☉)" in by_label
-    mass_detail = client.get(f"/api/datasets/{DS}/clumps/11")
-    mass_entries = {e["label"]: e["value"] for e in mass_detail.json()["properties"]["entries"]}
-    assert mass_entries["log M★ (M☉)"] == "6.478"
-    assert "SFR (M☉/yr)" in by_label
+    assert by_label["log M★ (M☉)"] == "5.166"
+    assert by_label["ID"] == "J1-005"
+    assert by_label["Galaxy"] == "J1"
+    assert by_label["Cluster"] == "A2744"
+    assert by_label["Age (Myr)"] == "101.094"
+    assert by_label["Z (Z☉)"] == "1.053"
+    assert by_label["A_V (mag)"] == "0.054"
+    assert by_label["log SFR (M☉/yr)"] == "-3.015"
+    assert by_label["log sSFR (yr⁻¹)"] == "-8.157"

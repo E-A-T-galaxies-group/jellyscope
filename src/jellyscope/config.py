@@ -42,5 +42,6 @@ class JellyscopeConfig(BaseModel):
     datacube_matched_file: str = "cut_datacube_nircam_matched.fits"
     clumps_properties_file: str = "clumps_properties.csv"
     clumps_pixels_file: str = "clumps_pixels.csv"
+    clumps_geojson_file: str = "clumps_pixels.geojson"
     host: str = "127.0.0.1"
     port: int = 5000

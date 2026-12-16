@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from scipy.spatial import ConvexHull, QhullError
 
 from jellyscope.data.model.coordinates import pixel_to_skycoord
+from jellyscope.data.model.masks import read_pixel_polygons
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +43,17 @@ class ClumpProperties(BaseModel):
     ssfr_avg: float | None = None
     ra_deg: float | None = None
     dec_deg: float | None = None
+    id: str | None = None
+    galaxy: str | None = None
+    cluster: str | None = None
+    log_mass: float | None = None
+    age_myr: float | None = None
+    metallicity_solar: float | None = None
+    av_mag: float | None = None
+    log_sfr: float | None = None
+    log_ssfr: float | None = None
+    sfr_upper_limit: bool | None = None
+    ssfr_upper_limit: bool | None = None
 
 
 class ClumpCatalog:
@@ -57,7 +69,7 @@ class ClumpCatalog:
 
         Args:
             properties_path: Path to CSV containing ClumpProperties data.
-            pixels_path: Path to CSV containing pixel-by-pixel assignments (clump_id, x, y).
+            pixels_path: Pixel assignments CSV or detection-grid polygons GeoJSON.
             spatial_shape: The (height, width) of the original observation/datacube.
         """
         self.shape: tuple[int, int] = spatial_shape
@@ -99,10 +111,30 @@ class ClumpCatalog:
                 gas_logu=_opt_float(row, "gas_logu"),
                 sfr_avg=_opt_float(row, "sfr_avg"),
                 ssfr_avg=_opt_float(row, "ssfr_avg"),
+                ra_deg=_opt_float(row, "ra_deg"),
+                dec_deg=_opt_float(row, "dec_deg"),
+                id=str(row["id"]) if "id" in row.index else None,
+                galaxy=str(row["galaxy"]) if "galaxy" in row.index else None,
+                cluster=str(row["cluster"]) if "cluster" in row.index else None,
+                log_mass=_opt_float(row, "log_mass"),
+                age_myr=_opt_float(row, "age_myr"),
+                metallicity_solar=_opt_float(row, "metallicity_solar"),
+                av_mag=_opt_float(row, "av_mag"),
+                log_sfr=_opt_float(row, "log_sfr"),
+                log_ssfr=_opt_float(row, "log_ssfr"),
+                sfr_upper_limit=_opt_bool(row, "sfr_upper_limit"),
+                ssfr_upper_limit=_opt_bool(row, "ssfr_upper_limit"),
             )
 
         # 2. Load and map pixel-level data
-        pixels_df = pd.read_csv(pixels_path)
+        # Source polygons are cached unchanged; legacy CSV boundaries are computed lazily.
+        self._boundaries: dict[int, list[tuple[float, float]]] = {}
+        if Path(pixels_path).suffix == ".geojson":
+            pixels_df, self._boundaries = read_pixel_polygons(Path(pixels_path), spatial_shape)
+            if set(self._boundaries) != set(self.clumps):
+                raise ValueError("Catalog and GeoJSON clump IDs do not match")
+        else:
+            pixels_df = pd.read_csv(pixels_path)
         self._pixels_masks: dict[int, np.ndarray] = {}
         # _clump_map is a 2D grid where each cell contains the ID of the clump occupying it.
         self._clump_map = np.full(spatial_shape, -1, dtype=np.int32)
@@ -127,9 +159,8 @@ class ClumpCatalog:
                     self._ambiguous_pixels.add((int(x), int(y)))
                     self._clump_map[y, x] = -2
             self._pixels_masks[cid] = mask
-
-        # Lazy-loaded cache for geometric boundaries
-        self._boundaries: dict[int, list[tuple[float, float]]] = {}
+            if self._boundaries and int(mask.sum()) != self.clumps[cid].area_pix:
+                raise ValueError(f"Clump {cid}: polygon pixel count differs from catalog area")
 
         # Populated by ``attach_skycoords`` when a celestial WCS is available.
         self._centroid_skycoords: SkyCoord | None = None
@@ -165,6 +196,9 @@ class ClumpCatalog:
 
         mask = self._pixels_masks[clump_id]
         ys, xs = np.nonzero(mask)
+        if len(xs) == 0:
+            self._boundaries[clump_id] = []
+            return []
 
         # Handle edge case: small clumps cannot form a hull
         if len(xs) < 3:
@@ -240,9 +274,13 @@ class ClumpCatalog:
         ra_arr = np.asarray(coords.ra.deg, dtype=np.float64)
         dec_arr = np.asarray(coords.dec.deg, dtype=np.float64)
         for c, ra, dec in zip(clump_list, ra_arr, dec_arr, strict=True):
-            c.ra_deg = float(ra) if np.isfinite(ra) else None
-            c.dec_deg = float(dec) if np.isfinite(dec) else None
+            if c.ra_deg is None:
+                c.ra_deg = float(ra) if np.isfinite(ra) else None
+            if c.dec_deg is None:
+                c.dec_deg = float(dec) if np.isfinite(dec) else None
 
+        # Catalog coordinates may be rounded. Use full-precision WCS positions
+        # for separations while preserving the supplied values in the panel.
         self._centroid_skycoords = coords
 
     def centroid_skycoords(self) -> SkyCoord | None:

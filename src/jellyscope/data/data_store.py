@@ -1,6 +1,7 @@
 """Data store: discovers and caches datasets (datacubes + clump catalogs)."""
 
 import logging
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -51,7 +52,8 @@ class DataStore:
             raise FileNotFoundError(f"data_dir does not exist: {data_dir}")
 
         # Discover subdirectory-based datasets first.
-        for sub in sorted(p for p in data_dir.iterdir() if p.is_dir()):
+        roots = (p for p in data_dir.iterdir() if p.is_dir())
+        for sub in sorted(roots, key=lambda p: re.sub(r"\d+", lambda m: m[0].zfill(6), p.name)):
             ds = self._try_load_dataset(sub, name=sub.name)
             if ds is not None:
                 self.datasets[ds.name] = ds
@@ -65,7 +67,7 @@ class DataStore:
         if not self.datasets:
             raise FileNotFoundError(
                 f"No valid datasets found under {data_dir}. "
-                f"Each dataset needs the matched FITS cube and both clump CSVs."
+                f"Each dataset needs a FITS cube, a properties CSV and pixel CSV or GeoJSON."
             )
 
         self.default_dataset: str = next(iter(self.datasets))
@@ -88,8 +90,11 @@ class DataStore:
 
         props_path = root / cfg.clumps_properties_file
         pixels_path = root / cfg.clumps_pixels_file
+        geojson_path = root / cfg.clumps_geojson_file
+        if geojson_path.exists():
+            pixels_path = geojson_path
         if not props_path.exists() or not pixels_path.exists():
-            logger.warning("Skipping '%s': missing clump CSVs", root)
+            logger.warning("Skipping '%s': missing clump catalog or pixel masks", root)
             return None
 
         # Use the base nircam cube as reference if present, otherwise matched.
